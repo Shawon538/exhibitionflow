@@ -155,7 +155,7 @@ $exStmt = $pdo->prepare("
 $exStmt->execute([$organizerId]);
 $exhibitions = $exStmt->fetchAll();
 
-// এই অর্গানাইজারের এক্সিবিশনগুলোর আর্টওয়ার্ক সাবমিশন লোড করা (সাম্প্রতিক ২০টি)
+// এই অর্গানাইজারের এক্সিবিশনগুলোর আর্টওয়ার্ক সাবমিশন লোড করা
 $subStmt = $pdo->prepare("
     SELECT s.*, e.title AS exhibition_title, e.hall_type
     FROM submissions s
@@ -364,7 +364,7 @@ $clubName = $user['organization_name'] ?: ($user['name'] ?? 'Club Organizer');
             transform: rotate(180deg);
         }
 
-        /* === World-Class 3D Interactive Card + Rotating Border Light === */
+        /* === 3D Interactive Card + Rotating Border Light === */
         @property --border-angle {
             syntax: '<angle>';
             inherits: false;
