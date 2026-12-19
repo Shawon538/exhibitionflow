@@ -1,7 +1,6 @@
 <?php
 require_once '../config/db.php';
 
-// সেশন ও রোল চেক (login.php-এর $_SESSION['user'] এর সাথে মিলিয়ে)
 if (!isset($_SESSION['user']) || !in_array($_SESSION['user']['role'] ?? '', ['SUPER_ADMIN', 'ADMIN'])) {
     header("Location: ../login.php");
     exit;
@@ -63,7 +62,7 @@ $pendingCount = count(array_filter($exhibitions, fn($e) => ($e['approval_status'
 $approvedCount = count(array_filter($exhibitions, fn($e) => ($e['approval_status'] ?? 'APPROVED') === 'APPROVED'));
 $totalSubmissions = (int)$pdo->query("SELECT COUNT(*) FROM submissions")->fetchColumn();
 
-// আপনার ৩টি হলের আসল ছবি (assets/halls/ এ সেভ করবেন) + ব্যাকআপ ফলব্যাক ইমেজ
+// ৩টি হলের আসল ছবি (assets/halls/ এ সেভ করবেন) + ব্যাকআপ ফলব্যাক ইমেজ
 $hallMeta = [
     'hall1' => [
         'code' => 'HALL 01',
@@ -156,7 +155,7 @@ foreach ($exhibitions as $ex) {
         .hall-thumb-card img { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
         .hall-thumb-card:hover img { transform: scale(1.06); }
 
-        /* 3D Side Wings — আরও বড় ও স্পষ্ট */
+        /* 3D Side Wings */
         .scene-3d {
             perspective: 1100px;
         }
@@ -264,7 +263,7 @@ foreach ($exhibitions as $ex) {
 
 
 
-       /* === World-Class 3D Interactive Card + Rotating Border Light === */
+       /* ===  3D Interactive Card + Rotating Border Light === */
         @property --border-angle {
             syntax: '<angle>';
             inherits: false;
@@ -723,7 +722,7 @@ foreach ($exhibitions as $ex) {
             const cards = document.querySelectorAll(selector);
 
             cards.forEach((card, idx) => {
-                // Hero বাদে বাকি কার্ডগুলোতে 3D হভার ও বর্ডার লাইট চালু
+                // কার্ডগুলোতে 3D হভার ও বর্ডার লাইট চালু
                 if (!card.closest('#create-hall')) {
                     card.classList.add('card-3d-interactive');
                 }
