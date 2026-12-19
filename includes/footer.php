@@ -1,4 +1,4 @@
-<!-- Font Awesome (যদি <head>-এ না থাকে, তাহলে এটি <head>-এ দিয়ে নিন) -->
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- ফুটার ও ডেভেলপার ক্রেডিট -->
