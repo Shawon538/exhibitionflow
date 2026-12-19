@@ -1,5 +1,5 @@
 <?php
-// photographer/index.php
+
 require_once '../config/db.php';
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -148,7 +148,7 @@ foreach ($submissions as $item) {
         }
         .font-serif-lux { font-family: 'Cormorant Garamond', serif; }
 
-        /* === পুরো স্ক্রিনজুড়ে ইউনিফাইড 3D অবসিডিয়ান ব্যাকগ্রাউন্ড === */
+ 
         #unified-3d-bg {
             position: fixed;
             inset: 0;
