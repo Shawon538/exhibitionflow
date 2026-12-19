@@ -17,7 +17,7 @@ $judgeId = (int)$judge['id'];
 $role    = strtoupper(trim($judge['role'] ?? ''));
 $msg     = '';
 
-// ১. স্কোর সেভ ও গড় (Average) আপডেট করা
+// ১. স্কোর সেভ ও গড় (Average) আপডেট
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['score_submit'])) {
     if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'] ?? '')) {
         die('Invalid CSRF token');
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['score_submit'])) {
     $myAvg        = round(($composition + $storytelling + $technical) / 3, 2);
 
     if ($subId > 0) {
-        // এই জাজের গড় স্কোর judge_scores টেবিলে ইনসার্ট বা আপডেট করা
+        // জাজের গড় স্কোর judge_scores টেবিলে ইনসার্ট বা আপডেট 
         $upsert = $pdo->prepare("
             INSERT INTO judge_scores (submission_id, judge_id, score)
             VALUES (?, ?, ?)
@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['score_submit'])) {
         ");
         $upsert->execute([$subId, $judgeId, $myAvg]);
 
-        // যতজন জাজ এই ছবিতে স্কোর দিয়েছেন সবার গড় বের করে submissions.avg_score আপডেট করা
+        // যতজন জাজ এই ছবিতে স্কোর দিয়েছেন সবার গড় বের করে submissions.avg_score আপডেট
         $avgStmt = $pdo->prepare("
             UPDATE submissions s
             SET s.avg_score = (
@@ -147,7 +147,7 @@ $progressPct  = $totalPhotos > 0 ? round(($scoredCount / $totalPhotos) * 100) : 
             100% { background-position: 0 64px; }
         }
 
-        /* বিশাল ঘূর্ণায়মান 3D গোল্ডেন জাইরোস্কোপ (Centrepiece) */
+        /*  ঘূর্ণায়মান 3D গোল্ডেন জাইরোস্কোপ (Centrepiece) */
         .bg-gyro-wrap {
             position: absolute;
             top: 50%;
